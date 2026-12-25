@@ -280,6 +280,31 @@
     #faq h2 { margin-bottom: 24px; }
     .contact-item a { overflow-wrap: anywhere; }
     @media (max-width: 900px) { .steps { grid-template-columns: 1fr; } }
+    fieldset { border: 0; min-width: 0; }
+    .about-grid > * { min-width: 0; overflow-wrap: break-word; hyphens: auto; }
+    [hidden] { display: none !important; }
+    #kontakt { scroll-margin-top: 60px; }
+    .schritt { display: flex; flex-direction: column; gap: 24px; }
+    .frage legend { font-size: 16px; font-weight: 500; color: var(--white); margin-bottom: 12px; outline: none; }
+    .frage small { font-size: 13px; font-weight: 400; color: var(--gray-300); }
+    .contact-form legend, .contact-form label[tabindex] { scroll-margin-top: 150px; outline: none; }
+    .wahl-liste { display: flex; flex-wrap: wrap; gap: 10px; }
+    .wahl { position: relative; display: block; }
+    .wahl input { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer; margin: 0; }
+    .wahl span { display: flex; align-items: center; min-height: 46px; padding: 10px 16px; border-radius: 10px; border: 1px solid rgba(255,255,255,0.16); background: var(--gray-700); color: var(--white); font-size: 14px; transition: background 0.2s, border-color 0.2s; }
+    .wahl input:hover + span { border-color: var(--blue-400); }
+    .wahl input:checked + span { background: var(--blue-600); border-color: var(--blue-200); }
+    .wahl input:checked + span::before { content: '✓'; margin-right: 8px; }
+    .wahl input:focus-visible + span, .form-submit:focus-visible, .form-zurueck:focus-visible { outline: 2px solid var(--blue-200); outline-offset: 2px; }
+    .schritt-thema .wahl-liste { display: grid; grid-template-columns: 1fr 1fr; }
+    .schritt-thema .wahl span { min-height: 72px; font-size: 15px; height: 100%; }
+    .fortschritt { font-size: 13px; color: var(--gray-300); }
+    .balken { height: 4px; margin-top: 8px; border-radius: 2px; background: var(--gray-700); overflow: hidden; }
+    .balken i { display: block; height: 100%; width: 25%; background: var(--blue-400); transition: width 0.3s; }
+    .form-nav { display: flex; gap: 12px; }
+    .form-zurueck { background: none; border: 1px solid rgba(255,255,255,0.2); color: var(--white); border-radius: 10px; padding: 13px 18px; font: 500 14px var(--font); cursor: pointer; white-space: nowrap; }
+    #ersatz { display: flex; flex-direction: column; gap: 10px; }
+    @media (max-width: 480px) { .schritt-thema .wahl-liste { grid-template-columns: 1fr; } .schritt-thema .wahl span { min-height: 52px; } }
   </style>
 </head>
 <body>
@@ -452,7 +477,7 @@
       <div class="contact-info">
         <div class="section-tag">// Kontakt</div>
         <h2>Jetzt anfragen</h2>
-        <p>Sie planen eine Website, ein Softwareprojekt oder haben eine Frage? Schreiben Sie mir — ich melde mich zeitnah bei Ihnen.</p>
+        <p>Sie planen eine Website, ein Softwareprojekt oder haben eine Frage? Klicken Sie sich durch vier kurze Schritte, ich melde mich zeitnah bei Ihnen.</p>
         <div class="contact-details">
           <div class="contact-item">
             <div class="contact-item-icon"><svg viewBox="0 0 16 16" fill="none"><path d="M2 4l6 5 6-5M2 4h12v9H2V4z" stroke="#378ADD" stroke-width="1.2" stroke-linejoin="round"/></svg></div>
@@ -468,33 +493,153 @@
           </div>
         </div>
       </div>
-      <form class="contact-form" onsubmit="handleSubmit(event)">
-        <div class="form-row">
+      <form class="contact-form" id="anfrage" action="mailto:info@weinheimer-it.de" method="post" enctype="text/plain">
+        <div class="fortschritt" hidden>
+          <span id="schrittText" aria-live="polite">Schritt 1 von 4</span>
+          <div class="balken" aria-hidden="true"><i></i></div>
+        </div>
+        <div class="schritt schritt-thema">
+          <fieldset class="frage" data-titel="Worum geht es?">
+            <legend tabindex="-1">Worum geht es?</legend>
+            <div class="wahl-liste">
+              <label class="wahl"><input type="radio" name="thema" value="Website / Relaunch" required /><span>Website / Relaunch</span></label>
+              <label class="wahl"><input type="radio" name="thema" value="Softwareentwicklung" required /><span>Softwareentwicklung</span></label>
+              <label class="wahl"><input type="radio" name="thema" value="Prozessoptimierung &amp; Digitalisierung" required /><span>Prozessoptimierung &amp; Digitalisierung</span></label>
+              <label class="wahl"><input type="radio" name="thema" value="Sonstiges" required /><span>Sonstiges</span></label>
+            </div>
+          </fieldset>
+        </div>
+        <div class="schritt">
+          <fieldset class="frage" data-thema="Website / Relaunch" data-titel="Wie ist die Ausgangslage?">
+            <legend tabindex="-1">Wie ist die Ausgangslage?</legend>
+            <div class="wahl-liste">
+              <label class="wahl"><input type="radio" name="w_start" value="Ich brauche eine neue Website" /><span>Ich brauche eine neue Website</span></label>
+              <label class="wahl"><input type="radio" name="w_start" value="Meine Website soll überarbeitet werden" /><span>Meine Website soll überarbeitet werden</span></label>
+              <label class="wahl"><input type="radio" name="w_start" value="Weiß ich noch nicht" /><span>Weiß ich noch nicht</span></label>
+            </div>
+          </fieldset>
+          <fieldset class="frage" data-thema="Website / Relaunch" data-titel="Wie groß soll sie werden?">
+            <legend tabindex="-1">Wie groß soll sie werden?</legend>
+            <div class="wahl-liste">
+              <label class="wahl"><input type="radio" name="w_umfang" value="Eine Seite" /><span>Eine Seite</span></label>
+              <label class="wahl"><input type="radio" name="w_umfang" value="2 bis 5 Seiten" /><span>2 bis 5 Seiten</span></label>
+              <label class="wahl"><input type="radio" name="w_umfang" value="Mehr als 5 Seiten" /><span>Mehr als 5 Seiten</span></label>
+              <label class="wahl"><input type="radio" name="w_umfang" value="Weiß ich noch nicht" /><span>Weiß ich noch nicht</span></label>
+            </div>
+          </fieldset>
+          <fieldset class="frage" data-thema="Website / Relaunch" data-titel="Was ist Ihnen wichtig?">
+            <legend tabindex="-1">Was ist Ihnen wichtig? <small>(mehrere möglich)</small></legend>
+            <div class="wahl-liste">
+              <label class="wahl"><input type="checkbox" name="w_funktion" value="Kontaktformular" /><span>Kontaktformular</span></label>
+              <label class="wahl"><input type="checkbox" name="w_funktion" value="Terminanfrage" /><span>Terminanfrage</span></label>
+              <label class="wahl"><input type="checkbox" name="w_funktion" value="Inhalte selbst ändern" /><span>Inhalte selbst ändern</span></label>
+              <label class="wahl"><input type="checkbox" name="w_funktion" value="Bei Google gefunden werden" /><span>Bei Google gefunden werden</span></label>
+              <label class="wahl"><input type="checkbox" name="w_funktion" value="Hilfe bei Texten und Bildern" /><span>Hilfe bei Texten und Bildern</span></label>
+            </div>
+          </fieldset>
+          <fieldset class="frage" data-thema="Softwareentwicklung" data-titel="Was brauchen Sie?">
+            <legend tabindex="-1">Was brauchen Sie?</legend>
+            <div class="wahl-liste">
+              <label class="wahl"><input type="radio" name="s_art" value="Neue Anwendung" /><span>Neue Anwendung</span></label>
+              <label class="wahl"><input type="radio" name="s_art" value="Bestehende Software erweitern" /><span>Bestehende Software erweitern</span></label>
+              <label class="wahl"><input type="radio" name="s_art" value="Programme verbinden" /><span>Programme verbinden</span></label>
+              <label class="wahl"><input type="radio" name="s_art" value="Weiß ich noch nicht" /><span>Weiß ich noch nicht</span></label>
+            </div>
+          </fieldset>
+          <fieldset class="frage" data-thema="Softwareentwicklung" data-titel="Wer soll damit arbeiten?">
+            <legend tabindex="-1">Wer soll damit arbeiten?</legend>
+            <div class="wahl-liste">
+              <label class="wahl"><input type="radio" name="s_nutzer" value="Nur ich" /><span>Nur ich</span></label>
+              <label class="wahl"><input type="radio" name="s_nutzer" value="Mein Team" /><span>Mein Team</span></label>
+              <label class="wahl"><input type="radio" name="s_nutzer" value="Meine Kunden" /><span>Meine Kunden</span></label>
+              <label class="wahl"><input type="radio" name="s_nutzer" value="Weiß ich noch nicht" /><span>Weiß ich noch nicht</span></label>
+            </div>
+          </fieldset>
+          <fieldset class="frage" data-thema="Prozessoptimierung &amp; Digitalisierung" data-titel="Was möchten Sie erreichen?">
+            <legend tabindex="-1">Was möchten Sie erreichen? <small>(mehrere möglich)</small></legend>
+            <div class="wahl-liste">
+              <label class="wahl"><input type="checkbox" name="p_ziel" value="Weniger Handarbeit" /><span>Weniger Handarbeit</span></label>
+              <label class="wahl"><input type="checkbox" name="p_ziel" value="Weniger Papier und Excel" /><span>Weniger Papier und Excel</span></label>
+              <label class="wahl"><input type="checkbox" name="p_ziel" value="Programme verbinden" /><span>Programme verbinden</span></label>
+              <label class="wahl"><input type="checkbox" name="p_ziel" value="KI im Alltag nutzen" /><span>KI im Alltag nutzen</span></label>
+              <label class="wahl"><input type="checkbox" name="p_ziel" value="Weiß ich noch nicht" /><span>Weiß ich noch nicht</span></label>
+            </div>
+          </fieldset>
+          <fieldset class="frage" data-thema="Prozessoptimierung &amp; Digitalisierung" data-titel="Um welchen Bereich geht es?">
+            <legend tabindex="-1">Um welchen Bereich geht es? <small>(mehrere möglich)</small></legend>
+            <div class="wahl-liste">
+              <label class="wahl"><input type="checkbox" name="p_bereich" value="Büro und Verwaltung" /><span>Büro und Verwaltung</span></label>
+              <label class="wahl"><input type="checkbox" name="p_bereich" value="Angebote und Rechnungen" /><span>Angebote und Rechnungen</span></label>
+              <label class="wahl"><input type="checkbox" name="p_bereich" value="Kundenkontakt" /><span>Kundenkontakt</span></label>
+              <label class="wahl"><input type="checkbox" name="p_bereich" value="Anderer Bereich" /><span>Anderer Bereich</span></label>
+            </div>
+          </fieldset>
+          <fieldset class="frage" data-thema="Sonstiges" data-titel="Wie kann ich helfen?">
+            <legend tabindex="-1">Wie kann ich helfen?</legend>
+            <div class="wahl-liste">
+              <label class="wahl"><input type="radio" name="x_art" value="Ich habe eine Frage" /><span>Ich habe eine Frage</span></label>
+              <label class="wahl"><input type="radio" name="x_art" value="Ich möchte mich beraten lassen" /><span>Ich möchte mich beraten lassen</span></label>
+              <label class="wahl"><input type="radio" name="x_art" value="Zusammenarbeit" /><span>Zusammenarbeit</span></label>
+              <label class="wahl"><input type="radio" name="x_art" value="Etwas anderes" /><span>Etwas anderes</span></label>
+            </div>
+          </fieldset>
+        </div>
+        <div class="schritt">
+          <fieldset class="frage" data-titel="Wann soll es losgehen?">
+            <legend tabindex="-1">Wann soll es losgehen?</legend>
+            <div class="wahl-liste">
+              <label class="wahl"><input type="radio" name="zeit" value="So bald wie möglich" /><span>So bald wie möglich</span></label>
+              <label class="wahl"><input type="radio" name="zeit" value="In 1 bis 3 Monaten" /><span>In 1 bis 3 Monaten</span></label>
+              <label class="wahl"><input type="radio" name="zeit" value="Später" /><span>Später</span></label>
+              <label class="wahl"><input type="radio" name="zeit" value="Noch offen" /><span>Noch offen</span></label>
+            </div>
+          </fieldset>
+          <fieldset class="frage" data-titel="Wie möchten Sie es besprechen?">
+            <legend tabindex="-1">Wie möchten Sie es besprechen?</legend>
+            <div class="wahl-liste">
+              <label class="wahl"><input type="radio" name="kontakt" value="Per E-Mail" /><span>Per E-Mail</span></label>
+              <label class="wahl"><input type="radio" name="kontakt" value="Videogespräch" /><span>Videogespräch</span></label>
+              <label class="wahl"><input type="radio" name="kontakt" value="Telefonat" /><span>Telefonat</span></label>
+            </div>
+          </fieldset>
+          <div class="form-group" id="telefonFeld">
+            <label for="telefon">Telefonnummer (freiwillig)</label>
+            <input type="tel" id="telefon" name="telefon" autocomplete="tel" />
+          </div>
+        </div>
+        <div class="schritt">
           <div class="form-group">
-            <label for="name">Ihr Name</label>
-            <input type="text" id="name" name="name" placeholder="Max Mustermann" required />
+            <label for="name" tabindex="-1">Ihr Name</label>
+            <input type="text" id="name" name="name" autocomplete="name" required />
           </div>
           <div class="form-group">
-            <label for="email">E-Mail-Adresse</label>
-            <input type="email" id="email" name="email" placeholder="max@beispiel.de" required />
+            <label for="message">Möchten Sie noch etwas ergänzen? (freiwillig)</label>
+            <textarea id="message" name="message"></textarea>
+          </div>
+          <fieldset class="frage" data-titel="Wie sind Sie auf mich aufmerksam geworden? (freiwillig)">
+            <legend tabindex="-1">Wie sind Sie auf mich aufmerksam geworden? (freiwillig)</legend>
+            <div class="wahl-liste">
+              <label class="wahl"><input type="radio" name="herkunft" value="Google" /><span>Google</span></label>
+              <label class="wahl"><input type="radio" name="herkunft" value="Andere Suchmaschine" /><span>Andere Suchmaschine</span></label>
+              <label class="wahl"><input type="radio" name="herkunft" value="KI-Assistent (z. B. ChatGPT)" /><span>KI-Assistent (z. B. ChatGPT)</span></label>
+              <label class="wahl"><input type="radio" name="herkunft" value="LinkedIn" /><span>LinkedIn</span></label>
+              <label class="wahl"><input type="radio" name="herkunft" value="Empfehlung" /><span>Empfehlung</span></label>
+              <label class="wahl"><input type="radio" name="herkunft" value="Sonstiges" /><span>Sonstiges</span></label>
+              <label class="wahl"><input type="radio" name="herkunft" value="" /><span>Keine Angabe</span></label>
+            </div>
+          </fieldset>
+          <button type="submit" class="form-submit">E-Mail vorbereiten →</button>
+          <p class="form-note">Der Klick öffnet Ihr E-Mail-Programm mit einer fertigen Nachricht an info@weinheimer-it.de. Sie müssen sie dort nur noch abschicken. Es werden keine Daten über diese Website übertragen.</p>
+          <div id="ersatz" hidden>
+            <label for="ersatzText">Kein E-Mail-Programm aufgegangen? Dann kopieren Sie den Text und schicken ihn an info@weinheimer-it.de.</label>
+            <textarea id="ersatzText" readonly></textarea>
+            <button type="button" class="form-zurueck" id="kopieren">Text kopieren</button>
           </div>
         </div>
-        <div class="form-group">
-          <label for="subject">Betreff</label>
-          <select id="subject" name="subject">
-            <option value="">Bitte wählen...</option>
-            <option>Website / Relaunch</option>
-            <option>Softwareentwicklung</option>
-            <option>Prozessoptimierung &amp; Digitalisierung</option>
-            <option>Sonstiges</option>
-          </select>
+        <div class="form-nav" hidden>
+          <button type="button" class="form-zurueck" id="zurueck">← Zurück</button>
+          <button type="button" class="form-submit" id="weiter">Weiter →</button>
         </div>
-        <div class="form-group">
-          <label for="message">Ihr Anliegen</label>
-          <textarea id="message" name="message" placeholder="Beschreiben Sie kurz Ihr Anliegen..." required></textarea>
-        </div>
-        <button type="submit" class="form-submit">E-Mail vorbereiten →</button>
-        <p class="form-note">Der Klick öffnet Ihr E-Mail-Programm mit einer vorausgefüllten Nachricht an info@weinheimer-it.de. Es werden keine Daten über diese Website übertragen.</p>
       </form>
     </div>
   </div>
@@ -516,19 +661,77 @@
   function toggleMenu() {
     document.getElementById('mobileMenu').classList.toggle('open');
   }
-  document.querySelectorAll('[data-subject]').forEach(function (a) {
-    a.addEventListener('click', function () { document.getElementById('subject').value = a.dataset.subject; });
-  });
-  const themen = { website: 'Website / Relaunch', software: 'Softwareentwicklung' };
-  const thema = themen[new URLSearchParams(location.search).get('thema')];
-  if (thema) document.getElementById('subject').value = thema;
-  function handleSubmit(e) {
-    e.preventDefault();
-    const f = e.target;
-    const subject = 'Anfrage über weinheimer-it.de' + (f.subject.value ? ': ' + f.subject.value : '');
-    const body = [f.message.value.replace(/\r?\n/g, '\r\n'), '', f.name.value, f.email.value].join('\r\n');
-    window.location.href = 'mailto:info@weinheimer-it.de?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
-  }
+  (function () {
+    const f = document.getElementById('anfrage');
+    const schritte = [...f.querySelectorAll('.schritt')];
+    const $ = id => document.getElementById(id);
+    let jetzt = 0;
+    f.noValidate = true;
+    f.querySelector('.fortschritt').hidden = false;
+
+    function anpassen() {
+      f.querySelectorAll('[data-thema]').forEach(q => { q.hidden = q.dataset.thema !== f.elements.thema.value; });
+      $('telefonFeld').hidden = f.elements.kontakt.value !== 'Telefonat';
+    }
+    function zeige(n, fokus) {
+      jetzt = n;
+      schritte.forEach((s, i) => { s.hidden = i !== n; });
+      anpassen();
+      $('schrittText').textContent = 'Schritt ' + (n + 1) + ' von ' + schritte.length;
+      f.querySelector('.balken i').style.width = (n + 1) / schritte.length * 100 + '%';
+      f.querySelector('.form-nav').hidden = false;
+      $('zurueck').hidden = n === 0;
+      $('weiter').hidden = n === schritte.length - 1;
+      $('ersatz').hidden = true;
+      if (fokus) [...schritte[n].querySelectorAll('[tabindex="-1"]')].find(e => e.offsetParent).focus();
+    }
+    function gueltig() {
+      return [...schritte[jetzt].querySelectorAll('[required]')].every(e => e.reportValidity());
+    }
+    function weiter() { if (gueltig()) zeige(jetzt + 1, true); }
+    function waehleThema(wert) {
+      const r = [...f.elements.thema].find(e => e.value === wert);
+      if (r) { r.checked = true; zeige(1, false); }
+    }
+    function mailtext() {
+      const zeilen = [...f.querySelectorAll('.frage')]
+        .filter(q => !q.dataset.thema || q.dataset.thema === f.elements.thema.value)
+        .map(q => [q.dataset.titel.replace(' (freiwillig)', ''), [...q.querySelectorAll('input:checked')].map(e => e.value).filter(Boolean).join(', ')])
+        .filter(z => z[1]).map(z => z[0] + ' ' + z[1]);
+      const tel = f.telefon.value.trim();
+      if (tel && f.elements.kontakt.value === 'Telefonat') zeilen.push('Telefonnummer: ' + tel);
+      const text = f.message.value.trim();
+      return ['Guten Tag,', '', 'ich habe eine Anfrage über Ihre Website:', '', ...zeilen]
+        .concat(text ? ['', text] : [], ['', 'Viele Grüße', f.elements.name.value.trim()])
+        .join('\n').replace(/\r?\n/g, '\r\n');
+    }
+
+    $('weiter').addEventListener('click', weiter);
+    $('zurueck').addEventListener('click', () => zeige(jetzt - 1, true));
+    f.addEventListener('change', anpassen);
+    // Nur Maus und Touch springen automatisch weiter, damit die Pfeiltasten zum Auswählen nutzbar bleiben.
+    f.elements.thema.forEach(r => r.addEventListener('click', e => {
+      if (e.detail > 0) setTimeout(() => { if (jetzt === 0) weiter(); }, 200);
+    }));
+    f.addEventListener('submit', e => {
+      e.preventDefault();
+      if (jetzt < schritte.length - 1) return weiter();
+      if (!gueltig()) return;
+      const text = mailtext();
+      $('ersatzText').value = text;
+      $('ersatz').hidden = false;
+      window.location.href = 'mailto:info@weinheimer-it.de?subject=' + encodeURIComponent('Anfrage über weinheimer-it.de: ' + f.elements.thema.value) + '&body=' + encodeURIComponent(text);
+    });
+    $('kopieren').addEventListener('click', () => {
+      const fertig = () => { $('kopieren').textContent = 'Kopiert ✓'; setTimeout(() => { $('kopieren').textContent = 'Text kopieren'; }, 2500); };
+      const markieren = () => { $('ersatzText').focus(); $('ersatzText').select(); };
+      if (navigator.clipboard) navigator.clipboard.writeText($('ersatzText').value).then(fertig, markieren); else markieren();
+    });
+
+    zeige(0, false);
+    document.querySelectorAll('[data-subject]').forEach(a => a.addEventListener('click', () => waehleThema(a.dataset.subject)));
+    waehleThema({ website: 'Website / Relaunch', software: 'Softwareentwicklung' }[new URLSearchParams(location.search).get('thema')]);
+  })();
 </script>
 </body>
 </html>
